@@ -1,0 +1,1202 @@
+[
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = \"SELECT * FROM users WHERE username='\" + username + \"' AND password='\" + password + \"'\"",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "cursor.execute(\"SELECT * FROM products WHERE id=\" + product_id)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Cross-Site Scripting (XSS)",
+    "code": "response.write(\"<h1>Welcome \" + request.getParameter(\"name\") + \"</h1>\")",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Cross-Site Scripting (XSS)",
+    "code": "document.innerHTML = location.hash.substring(1);",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system(\"ping \" + user_input)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "subprocess.call(\"ls \" + filename, shell=True)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(user_data)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "ObjectInputStream ois = new ObjectInputStream(inputStream); ois.readObject();",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Hardcoded Credentials",
+    "code": "password = \"admin123\"",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Hardcoded Credentials",
+    "code": "API_KEY = \"12345-SECRET-KEY\"",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print(\"User password:\", password)",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "logger.info(\"Credit card: \" + card_number)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Path Traversal",
+    "code": "open(\"/var/www/files/\" + filename)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Path Traversal",
+    "code": "File file = new File(baseDir + userInput);",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if(username == \"admin\" && password == \"admin\")",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "session_id = request.GET['session']",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Security Misconfiguration",
+    "code": "app.run(debug=True)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Security Misconfiguration",
+    "code": "chmod 777 /var/www/html",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirects",
+    "code": "response.sendRedirect(request.getParameter(\"url\"));",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirects",
+    "code": "window.location = userInputUrl;",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file0)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password1 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file2)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password3.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data4)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url5)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url6)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin7'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data8)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password9.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer10' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input11)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd12)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url13)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password14.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data15)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data16)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd17)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer18' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input19)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input20",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password21 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input22",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data23)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer24' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password25.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd26)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url27)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url28)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password29.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input30)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data31)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input32)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer33' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data34)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin35'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd36')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url37)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password38.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url39)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer40' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input41)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd42')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input43)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd44')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd45')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url46)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url47)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd48)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data49)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input50",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin51'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password52.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url53)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin54'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file55)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url56)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input57",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input58",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data59)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input60)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input61)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password62.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input63)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password64.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd65')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input66)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file67)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd68)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd69)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url70)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password71.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data72)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data73)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password74.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd75')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input76)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url77)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input78)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input79)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd80)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url81)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data82)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin83'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input84",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url85)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer86' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input87)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input88)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file89)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd90)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password91.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input92",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file93)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer94' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password95.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data96)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input97",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input98)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input99)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data100)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data101)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url102)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input103)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd104')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data105)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url106)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data107)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url108)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data109)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd110)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file111)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password112 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input113)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password114 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input115)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data116)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url117)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data118)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url119)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password120.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data121)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password122.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data123)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file124)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url125)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin126'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url127)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data128)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input129",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password130.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password131.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password132 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password133 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password134 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url135)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Sensitive Data Exposure",
+    "code": "print('password:', pwd136)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input137)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url138)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input139)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data140)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input141)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input142)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input143)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer144' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer145' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input146)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url147)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url148)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input149)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password150.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file151)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd152')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url153)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin154'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url155)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input156)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url157)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer158' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password159 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data160)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url161)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password162.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url163)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data164)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url165)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password166.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data167)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password168.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url169)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url170)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd171')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input172)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url173)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input174)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input175)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data176)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url177)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password178 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input179",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer180' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data181)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input182)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password183.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password184 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password185 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input186)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin187'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Open Redirect",
+    "code": "return redirect(url188)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password189.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer190' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input191)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data192)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input193",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd194')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "SQL Injection",
+    "code": "query = 'SELECT * FROM users WHERE id=' + input195",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password196.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin197'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file198)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer199' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "File Inclusion",
+    "code": "open(file200)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data201)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "CSRF",
+    "code": "<form action='/transfer202' method='POST'>",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin203'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Input Validation",
+    "code": "value = int(input204)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin205'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Insecure Deserialization",
+    "code": "pickle.loads(data206)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Unvalidated Redirect",
+    "code": "response.sendRedirect(url207)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input208)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Weak Encryption",
+    "code": "hashlib.md5(password209.encode())",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "XSS",
+    "code": "document.write(user_input210)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Directory Traversal",
+    "code": "open('../../etc/passwd211')",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password212 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input213)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Hardcoded Password",
+    "code": "password = 'admin214'",
+    "severity": "MEDIUM"
+  },
+  {
+    "vulnerability_type": "Improper Logging",
+    "code": "console.log(data215)",
+    "severity": "LOW"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password216 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Command Injection",
+    "code": "os.system('ls ' + input217)",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password218 == 'admin': login()",
+    "severity": "HIGH"
+  },
+  {
+    "vulnerability_type": "Broken Authentication",
+    "code": "if password219 == 'admin': login()",
+    "severity": "HIGH"
+  }
+]
