@@ -88,6 +88,98 @@ def extract_advanced_features(code):
         "input_validation": len(re.findall(r"sanitize|validate|escape", code)),
     }
 
+
+def extract_medium_risk_features(code: str) -> dict:
+    """
+    8 lightweight regex features targeting MEDIUM-risk patterns.
+    These are the primary signal the model was missing for MEDIUM recall.
+    All counts are normalised to binary (0/1) or small ints to avoid
+    dominating the scaler.
+    """
+    import re
+
+    # 1. Partial sanitization: strip/replace used but NOT a full escape/validate
+    #    e.g.  input.replace('<script>', '') — removes one tag but not safe overall
+    partial_san_pattern = re.compile(
+        r"\.replace\s*\([^)]+\)|\.strip\(\)|\.lower\(\)|\.upper\(\)",
+        re.IGNORECASE,
+    )
+    full_san_pattern = re.compile(
+        r"escape\(|sanitize\(|validate\(|html\.escape|bleach\.clean", re.IGNORECASE
+    )
+    has_partial_san = 1 if partial_san_pattern.search(code) and not full_san_pattern.search(code) else 0
+
+    # 2. Dynamic SQL concatenation: string-building with + or f-string containing SELECT/INSERT/UPDATE
+    dyn_sql = len(re.findall(
+        r"(?:SELECT|INSERT|UPDATE|DELETE|FROM|WHERE)[^\n]*(?:\+|f['\"]|format\()",
+        code, re.IGNORECASE
+    ))
+
+    # 3. Unvalidated redirect: redirect(user_input) without startswith / whitelist check
+    redirect_calls = len(re.findall(r"redirect\s*\(|res\.redirect\s*\(", code, re.IGNORECASE))
+    has_safe_redirect = 1 if re.search(r"startswith|whitelist|ALLOWED", code, re.IGNORECASE) else 0
+    unvalidated_redirect = max(0, redirect_calls - has_safe_redirect)
+
+    # 4. Cookie / session access (frequently MEDIUM — trusting client-side state)
+    cookie_session_access = len(re.findall(
+        r"request\.cookies\.get|session\.get\(|req\.cookies\[|request\.session\[",
+        code, re.IGNORECASE
+    ))
+
+    # 5. External HTTP request with user-controlled input
+    ext_req = len(re.findall(
+        r"requests\.(?:get|post|put|delete)\s*\(|urllib\.request\.|httpx\.|fetch\(",
+        code, re.IGNORECASE
+    ))
+    user_input_in_url = 1 if (
+        ext_req > 0 and
+        re.search(r"request\.|req\.|getenv\(|argv\[", code, re.IGNORECASE)
+    ) else 0
+
+    # 6. Template / f-string rendering with user input (SSTI risk — MEDIUM level)
+    template_injection_risk = len(re.findall(
+        r"render_template\s*\(|Template\s*\(|render\s*\(|HttpResponse\s*\(f['\"]|f['\"][^'\"]*\{[^}]*\}",
+        code, re.IGNORECASE
+    ))
+
+    # 7. Path traversal risk: os.path.join / open with user input, no basename
+    path_ops = len(re.findall(
+        r"os\.path\.join\s*\(|open\s*\(.*(?:request|argv|getenv)",
+        code, re.IGNORECASE
+    ))
+    has_basename = 1 if re.search(r"os\.path\.basename|realpath|abspath", code) else 0
+    path_traversal_risk = max(0, path_ops - has_basename)
+
+    # 8. Hardcoded-credential risk: secret/password/token in assignment (no env lookup)
+    hardcoded_secret = len(re.findall(
+        r"(?:password|secret|token|api_key)\s*=\s*[\"'][^\"']{4,}[\"']",
+        code, re.IGNORECASE
+    ))
+
+    # Composite: medium_risk_score — weighted sum of the above signals
+    medium_risk_score = (
+        has_partial_san * 2
+        + min(dyn_sql, 3) * 2
+        + min(unvalidated_redirect, 2) * 2
+        + min(cookie_session_access, 3)
+        + user_input_in_url * 3
+        + min(template_injection_risk, 3)
+        + min(path_traversal_risk, 2) * 2
+        + min(hardcoded_secret, 2) * 2
+    )
+
+    return {
+        "partial_sanitization":       has_partial_san,
+        "dynamic_sql_concat":         min(dyn_sql, 5),
+        "unvalidated_redirect":       min(unvalidated_redirect, 3),
+        "cookie_session_access":      min(cookie_session_access, 5),
+        "ext_request_user_input":     user_input_in_url,
+        "template_injection_risk":    min(template_injection_risk, 5),
+        "path_traversal_risk":        min(path_traversal_risk, 3),
+        "hardcoded_secret_risk":      min(hardcoded_secret, 3),
+        "medium_risk_score":          medium_risk_score,
+    }
+
 def extract_features(code: str, semgrep_results: dict = None) -> dict:
     """
     Extract a numerical feature vector from a code snippet.
@@ -129,6 +221,16 @@ def extract_features(code: str, semgrep_results: dict = None) -> dict:
             'condition_count': 0,
             'input_validation': 0,
             'complexity_score': 0,
+            # Medium-risk features (zeroed)
+            'partial_sanitization': 0,
+            'dynamic_sql_concat': 0,
+            'unvalidated_redirect': 0,
+            'cookie_session_access': 0,
+            'ext_request_user_input': 0,
+            'template_injection_risk': 0,
+            'path_traversal_risk': 0,
+            'hardcoded_secret_risk': 0,
+            'medium_risk_score': 0,
         }
 
     # 1-2. Basic stats
@@ -197,6 +299,10 @@ def extract_features(code: str, semgrep_results: dict = None) -> dict:
     loop_count = base_features.get('loop_count', 0)
     condition_count = base_features.get('condition_count', 0)
     base_features['complexity_score'] = loop_count + condition_count
+
+    # NEW: medium-risk feature block
+    medium_features = extract_medium_risk_features(code)
+    base_features.update(medium_features)
 
     return base_features
 

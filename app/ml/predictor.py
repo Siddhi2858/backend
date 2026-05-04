@@ -46,32 +46,38 @@ def predict_severity(code: str) -> str:
         scaled = scaler.transform(features_df)
         features_df = pd.DataFrame(scaled, columns=features_df.columns)
 
-    # 4. Custom threshold prediction (mirrors training logic)
+    # 4. Custom threshold prediction (must match train_model.py exactly)
     if hasattr(model, "predict_proba"):
         probs = model.predict_proba(features_df)[0]
 
-        if probs[2] > 0.40:
-            return "HIGH"
+        # Pull medium_risk_score so the uncertain-low trap is MEDIUM-aware
+        med_risk = features_dict.get("medium_risk_score", 0)
 
-        # Uncertain → LOW rule (IMPORTANT)
-        if max(probs) < 0.45:
-            return "LOW"
+        # HIGH gate: 0.35 (loosened from 0.40 to offset redistributed weights)
+        if probs[2] > 0.35:
+            predicted_label = "HIGH"
 
-        elif probs[1] > 0.52 and probs[1] > probs[0]:
-            return "MEDIUM"
+        # Uncertain-low trap: only force LOW when medium features are also absent
+        elif max(probs) < 0.45 and med_risk < 2:
+            predicted_label = "LOW"
+
+        # MEDIUM gate: 0.38 (lowered from 0.52 — key change for MEDIUM recall)
+        elif probs[1] > 0.38 and probs[1] > probs[0]:
+            predicted_label = "MEDIUM"
 
         elif probs[0] > 0.68:
-            return "LOW"
+            predicted_label = "LOW"
 
         else:
-            return "LOW"
+            predicted_label = "LOW"
+
     else:
         prediction = int(model.predict(features_df)[0])
-
-    severity_map = {0: 'LOW', 1: 'MEDIUM', 2: 'HIGH'}
-    predicted_label = severity_map.get(prediction, 'LOW')
+        severity_map = {0: 'LOW', 1: 'MEDIUM', 2: 'HIGH'}
+        predicted_label = severity_map.get(prediction, 'LOW')
 
     # 5. Hybrid final check: Semgrep hard-override for real-world HIGH
+    #    Applied after proba path so it always wins regardless of threshold branch
     semgrep_results = extract_semgrep_features(code)
     if semgrep_results.get("num_high_issues", 0) > 0:
         predicted_label = "HIGH"

@@ -451,6 +451,9 @@ def prepare_draper_data():
         raise ValueError("No valid samples found after preprocessing Draper dataset.")
 
     X = pd.DataFrame(rows)
+    # Fill NaN for any features missing from stale-cache rows
+    # (happens when new features are added but cache hasn't been regenerated)
+    X = X.fillna(0)
     y = pd.Series(labels, dtype=int)
 
     # DO NOT rebalance dataset to preserve HIGH recall (Task 4)
@@ -528,12 +531,13 @@ def evaluate_on_unseen(
 
     # Use custom threshold logic for evaluation
     y_unseen_pred = []
-    for probs in model.predict_proba(features_df):
-        if probs[2] > 0.40:
+    for i, probs in enumerate(model.predict_proba(features_df)):
+        med_risk = features_df.iloc[i].get("medium_risk_score", 0) if hasattr(features_df, "iloc") else 0
+        if probs[2] > 0.35:
             y_unseen_pred.append(2)
-        elif max(probs) < 0.45:
+        elif max(probs) < 0.45 and med_risk < 2:
             y_unseen_pred.append(0)
-        elif probs[1] > 0.52 and probs[1] > probs[0]:
+        elif probs[1] > 0.38 and probs[1] > probs[0]:
             y_unseen_pred.append(1)
         elif probs[0] > 0.68:
             y_unseen_pred.append(0)
@@ -591,14 +595,15 @@ def _apply_threshold(model, X) -> list:
     Custom probability-based threshold predictor — mirrors predictor.py exactly.
     p[0]=LOW, p[1]=MEDIUM, p[2]=HIGH  (model.classes_ = [0, 1, 2])
     """
-    probs = model.predict_proba(X)
+    probs_all = model.predict_proba(X)
     y_pred = []
-    for p in probs:
-        if p[2] > 0.40:
+    for i, p in enumerate(probs_all):
+        med_risk = X.iloc[i].get("medium_risk_score", 0) if hasattr(X, "iloc") else 0
+        if p[2] > 0.35:
             y_pred.append(2)
-        elif max(p) < 0.45:
+        elif max(p) < 0.45 and med_risk < 2:
             y_pred.append(0)
-        elif p[1] > 0.52 and p[1] > p[0]:
+        elif p[1] > 0.38 and p[1] > p[0]:
             y_pred.append(1)
         elif p[0] > 0.68:
             y_pred.append(0)
@@ -616,16 +621,25 @@ def train_models(X, y):
     test_size = 0.2 if len(y) > 10 else 0.5
 
     from sklearn.preprocessing import StandardScaler
+    from sklearn.impute import SimpleImputer
+
+    # Safety net: impute any remaining NaN before scaling
+    # (guards against stale cache rows missing new feature columns)
+    imputer = SimpleImputer(strategy="constant", fill_value=0)
+    X_imputed = pd.DataFrame(imputer.fit_transform(X), columns=X.columns)
+
     scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
-    X_scaled_df = pd.DataFrame(X_scaled, columns=X.columns)
+    X_scaled = scaler.fit_transform(X_imputed)
+    X_scaled_df = pd.DataFrame(X_scaled, columns=X_imputed.columns)
 
     X_train, X_test, y_train, y_test = train_test_split(
         X_scaled_df, y, test_size=test_size, random_state=42, stratify=stratify
     )
 
-    # Updated class weights per user request
-    class_weight = {0: 1, 1: 2, 2: 3}
+    # ── Class weights ──────────────────────────────────────────────────────────
+    # MEDIUM raised 2→3.5 to push LR boundary toward MEDIUM without over-penalising HIGH.
+    # HIGH lowered 3→2.5 because HIGH recall is already strong (≥0.90).
+    class_weight = {0: 1, 1: 3.5, 2: 2.5}
 
     models = {
         "Logistic Regression": LogisticRegression(
@@ -655,12 +669,13 @@ def train_models(X, y):
 
             # ── Custom threshold prediction ───────────────────────────
             y_pred = []
-            for probs in model.predict_proba(X_test):
-                if probs[2] > 0.40:
+            for row_idx, probs in enumerate(model.predict_proba(X_test)):
+                med_risk = X_test.iloc[row_idx].get("medium_risk_score", 0) if hasattr(X_test, "iloc") else 0
+                if probs[2] > 0.35:
                     y_pred.append(2)
-                elif max(probs) < 0.45:
+                elif max(probs) < 0.45 and med_risk < 2:
                     y_pred.append(0)
-                elif probs[1] > 0.52 and probs[1] > probs[0]:
+                elif probs[1] > 0.38 and probs[1] > probs[0]:
                     y_pred.append(1)
                 elif probs[0] > 0.68:
                     y_pred.append(0)
@@ -717,6 +732,17 @@ def train_models(X, y):
             print(f"Could not train {name}: {e}")
 
     print(f"\n=> Best Model: {best_model_name}  Composite Score: {best_score:.4f}")
+
+    # Guard: if the chosen model never wrote to results (e.g. LR failed on NaN),
+    # fall back to whichever model DID succeed.
+    if best_model_name not in results:
+        if results:
+            best_model_name = next(iter(results))
+            best_model = results[best_model_name]["Model"]
+            print(f"[train_models] WARNING: Falling back to {best_model_name} (primary model failed).")
+        else:
+            raise RuntimeError("All models failed to train. Check dataset for NaN / missing values.")
+
     return best_model, best_model_name, results[best_model_name], results, scaler
 
 def evaluate_and_plot(best_result, model_name, label_names=None):
